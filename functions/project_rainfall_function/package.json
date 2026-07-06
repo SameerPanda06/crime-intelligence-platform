@@ -1,0 +1,11 @@
+{
+	"name": "project_rainfall_function",
+	"version": "1.0.0",
+	"main": "index.js",
+	"author": "Sameer",
+	"dependencies": {
+		"cors": "^2.8.6",
+		"express": "^5.2.1",
+		"zcatalyst-sdk-node": "latest"
+	}
+}

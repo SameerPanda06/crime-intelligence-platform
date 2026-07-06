@@ -1,0 +1,12 @@
+{
+	"command": "python3 app.py",
+	"build_path": ".",
+	"stack": "python_3_13",
+	"env_variables": {
+		"NODE_API_BASE": "https://project-rainfall-60076491659.development.catalystserverless.in/server/project_rainfall_function",
+		"INTERNAL_API_KEY": "set-real-key-in-console",
+		"PYTHONPATH": "/catalyst/deps"
+	},
+	"memory": 512,
+	"scripts": {}
+}

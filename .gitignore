@@ -1,0 +1,44 @@
+# ================================================
+# VEDA Crime Platform - .gitignore
+# ================================================
+
+# ---- Secrets (NEVER commit) ----
+.internal_key.txt
+*.key
+.env
+.env.local
+.env.*.local
+
+# ---- Catalyst local / auth state ----
+.catalystrc
+.build/
+.agents/
+
+# ---- Data Store exports (may contain case data) ----
+Import_*.zip
+*.zip
+
+# ---- Build output / generated ----
+client/build/
+client/dist/
+client_dist/
+veda/
+dist/
+build/
+
+# ---- Dependencies ----
+node_modules/
+**/node_modules/
+ml-service/deps/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# ---- Editor / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.swp

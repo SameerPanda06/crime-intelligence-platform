@@ -1,0 +1,14 @@
+{
+	"deployment": {
+		"name": "project_rainfall_function",
+		"stack": "node22",
+		"type": "advancedio",
+		"env_variables": {
+			"DISABLE_AUTH_LOCAL_DEV": "false",
+			"INTERNAL_API_KEY": "set-real-key-in-console"
+		}
+	},
+	"execution": {
+		"main": "index.js"
+	}
+}
