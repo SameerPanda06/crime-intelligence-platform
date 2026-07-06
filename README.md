@@ -117,7 +117,7 @@ The application is deployed on Zoho Catalyst. To deploy from source you need the
 
 ## Credits
 
-Built by **Sameer Kumar Panda** as a solo submission.
+
 GitHub: [@SameerPanda06](https://github.com/SameerPanda06)
 
 *Platform, data, and branding are for demonstration purposes. The state emblem is used to illustrate the intended deployment context and does not represent an official Karnataka State Police product.*
