@@ -27,7 +27,21 @@ export default function NetworkAnalysis() {
     setGraphData(null);
     getNetworkProfile(name)
       .then((res) => {
-        setGraphData({ nodes: res.data.nodes, links: res.data.edges });
+        // Give case nodes a short, readable label (Case #1, #2, ...) instead
+        // of the raw crime id. Offender and associate labels (names) are kept.
+        let caseCounter = 0;
+        const caseLabels = {};
+        const nodes = res.data.nodes.map((n) => {
+          if (n.type === 'case') {
+            if (!caseLabels[n.id]) {
+              caseCounter += 1;
+              caseLabels[n.id] = `Case #${caseCounter}`;
+            }
+            return { ...n, label: caseLabels[n.id] };
+          }
+          return n; // offender & associate keep their name label
+        });
+        setGraphData({ nodes, links: res.data.edges });
       })
       .catch((err) => setError(err.response?.data?.error || 'Failed to load network'))
       .finally(() => setLoadingGraph(false));
