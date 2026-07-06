@@ -1,8 +1,8 @@
-# VEDA — Crime Intelligence Platform
+# Crime Intelligence Platform
 
-**An AI-powered crime analytics platform built for the Karnataka State Police (SCRB), on Zoho Catalyst.**
+**An AI powered crime analytics platform built for the Karnataka State Police (SCRB), on Zoho Catalyst.**
 
-VEDA turns raw FIR/case records into actionable intelligence: it maps crime hotspots, surfaces statistically anomalous surges, ranks districts by an explainable risk score, and visualises criminal networks — all behind role-based access control appropriate to a law-enforcement setting.
+This turns raw FIR/case records into actionable intelligence: it maps crime hotspots, surfaces statistically anomalous surges, ranks districts by an explainable risk score, and visualises criminal networks all behind role-based access control appropriate to a law-enforcement setting.
 
 > **Note on data:** All case data, offenders, and socio-economic indicators in this project are **synthetic**, generated for demonstration. A deliberate crime surge was planted in one district (Ballari) so the analytics can be seen detecting it. No real personal or police data is used.
 
@@ -17,7 +17,7 @@ VEDA turns raw FIR/case records into actionable intelligence: it maps crime hots
 
 ## The Problem
 
-Police departments hold large volumes of case data but limited tooling to *interrogate* it. Officers need to answer operational questions quickly: Where is crime clustering? Which districts are trending worse? Is an unusual surge happening right now? Who are the repeat offenders and how are they connected? — and different ranks need different views of the same data, with the most sensitive information restricted.
+Police departments hold large volumes of case data but limited tooling to *interrogate* it. Officers need to answer operational questions quickly: Where is crime clustering? Which districts are trending worse? Is an unusual surge happening right now? Who are the repeat offenders and how are they connected? and different ranks need different views of the same data, with the most sensitive information restricted.
 
 VEDA is a single platform that answers these questions, with each role seeing exactly what it is permitted to.
 
@@ -39,7 +39,7 @@ The planted Ballari surge is caught across the platform: it is the top spatial h
 
 ## Architecture
 
-VEDA is a three-tier serverless application on Zoho Catalyst:
+VEDA is a three tier serverless application on Zoho Catalyst:
 
 ```
 Browser (React SPA, Catalyst Web Hosting)
@@ -68,9 +68,9 @@ Catalyst Data Store  (26 relational tables, ~2,000 cases)
 
 The ML service is intentionally implemented in **pure NumPy/pandas** (no scikit-learn), keeping it lightweight enough for the deployment tier while remaining fully transparent.
 
-- **Hotspot clustering** — a grid-accelerated DBSCAN over case lat/long. Clusters emerge from density, not administrative boundaries, and the parameters (`eps`, `min_samples`) are tunable live in the UI so an analyst can watch clusters form and dissolve.
+- **Hotspot clustering** — a grid accelerated DBSCAN over case lat/long. Clusters emerge from density, not administrative boundaries, and the parameters (`eps`, `min_samples`) are tunable live in the UI so an analyst can watch clusters form and dissolve.
 - **Anomaly detection** — a robust z-score (median / MAD) on district-month case counts. Months far above the statewide norm are flagged automatically, with **no hand-set threshold**. This is deliberately explainable: every flag can be stated as "N standard deviations above the typical district-month."
-- **Risk scoring** — a transparent weighted composite rather than a black box: `volume (40%) + severity (30%) + trend (30%)`. Each factor is shown per district, so an officer can see *why* a district scored the way it did — satisfying the brief's emphasis on explainable, transparent analytics.
+- **Risk scoring** — a transparent weighted composite rather than a black box: `volume (40%) + severity (30%) + trend (30%)`. Each factor is shown per district, so an officer can see *why* a district scored the way it did satisfying the brief's emphasis on explainable, transparent analytics.
 
 ---
 
