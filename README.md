@@ -39,7 +39,7 @@ The planted Ballari surge is caught across the platform: it is the top spatial h
 
 ## Architecture
 
-VEDA is a three tier serverless application on Zoho Catalyst:
+It is a three tier serverless application on Zoho Catalyst:
 
 ```
 Browser (React SPA, Catalyst Web Hosting)
@@ -49,7 +49,7 @@ Node.js API  (Catalyst Advanced I/O Function)
    - authentication + role enforcement
    - ZCQL data access over the Data Store
    - API gateway/proxy to the ML service
-        |  internal service key (server-side only)
+        |  internal service key (server side only)
         v
 Python ML Service  (Catalyst AppSail)
    - DBSCAN hotspot clustering
