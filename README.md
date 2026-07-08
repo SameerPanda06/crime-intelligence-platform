@@ -109,7 +109,7 @@ Security is treated as a first-class concern:
 
 The application is deployed on Zoho Catalyst. To deploy from source you need the Catalyst CLI and access to a Catalyst project.
 
-1. Set `INTERNAL_API_KEY` (and other secrets) in the Catalyst **console** environment variables for both the Node function and the AppSail service — the committed configs contain placeholders only.
+1. Set `INTERNAL_API_KEY` (and other secrets) in the Catalyst **console** environment variables for both the Node function and the AppSail service the committed configs contain placeholders only.
 2. Build the client: `cd client && npm install && npm run build`.
 3. Deploy: `catalyst deploy` (or `catalyst deploy --only client,functions` for frontend/API-only changes).
 
