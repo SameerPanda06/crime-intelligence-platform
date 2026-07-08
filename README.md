@@ -19,7 +19,7 @@ This turns raw FIR/case records into actionable intelligence: it maps crime hots
 
 Police departments hold large volumes of case data but limited tooling to *interrogate* it. Officers need to answer operational questions quickly: Where is crime clustering? Which districts are trending worse? Is an unusual surge happening right now? Who are the repeat offenders and how are they connected? and different ranks need different views of the same data, with the most sensitive information restricted.
 
-VEDA is a single platform that answers these questions, with each role seeing exactly what it is permitted to.
+It is a single platform that answers these questions, with each role seeing exactly what it is permitted to.
 
 ---
 
